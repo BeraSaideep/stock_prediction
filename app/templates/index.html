@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stock Prediction Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-500">
+
+  <!-- Live Market Ticker -->
+  <div class="bg-gradient-to-r from-green-400 to-blue-500 text-white py-2 px-4 text-sm font-semibold animate-pulse">
+    🟢 LIVE TICKER: AAPL ▲ 1.5% &nbsp;&nbsp; TSLA ▼ 0.8% &nbsp;&nbsp; AMZN ▲ 2.1% &nbsp;&nbsp; NIFTY50 ▲ 0.6%
+  </div>
+
+  <!-- Navbar -->
+  <header class="flex justify-between items-center p-4 shadow bg-white dark:bg-gray-800">
+    <h1 class="text-2xl font-bold">📈 Stock Predictor</h1>
+    <nav class="space-x-4">
+      <button onclick="scrollToSection('upload')" class="hover:underline">Upload</button>
+      <button onclick="scrollToSection('prediction')" class="hover:underline">Prediction</button>
+      <button onclick="scrollToSection('news')" class="hover:underline">News</button>
+      <button onclick="toggleDarkMode()">🌓</button>
+    </nav>
+  </header>
+
+  <!-- Upload Section -->
+  <section id="upload" class="p-6">
+    <h2 class="text-xl font-semibold mb-4">📁 Upload Stock Data</h2>
+    <div id="dropzone" class="border-2 border-dashed rounded-lg p-10 text-center bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 cursor-pointer">
+      Drag & drop CSV/XLSX file here or click to upload
+      <input type="file" id="fileInput" accept=".csv,.xlsx" class="hidden">
+    </div>
+    <p id="fileStatus" class="mt-2 text-sm text-green-500 hidden">✅ File uploaded successfully</p>
+  </section>
+
+  <!-- Prediction Section -->
+  <section id="prediction" class="p-6">
+    <h2 class="text-xl font-semibold mb-4">🔮 Prediction & Chart</h2>
+    <canvas id="stockChart" class="bg-white dark:bg-gray-800 rounded-lg shadow p-4"></canvas>
+    <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+      <div class="bg-blue-100 dark:bg-blue-900 p-4 rounded-xl">
+        <h3 class="text-lg font-bold">AI Signal</h3>
+        <p class="text-2xl font-semibold text-blue-600 dark:text-blue-300">✅ HOLD</p>
+      </div>
+      <div class="bg-green-100 dark:bg-green-900 p-4 rounded-xl">
+        <h3 class="text-lg font-bold">Confidence</h3>
+        <p class="text-2xl font-semibold text-green-600 dark:text-green-300">87%</p>
+      </div>
+      <div class="bg-purple-100 dark:bg-purple-900 p-4 rounded-xl">
+        <h3 class="text-lg font-bold">Next Week Target</h3>
+        <p class="text-2xl font-semibold text-purple-600 dark:text-purple-300">$178.90</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Section -->
+  <section id="news" class="p-6">
+    <h2 class="text-xl font-semibold mb-4">📰 Company News</h2>
+    <div id="newsFeed" class="space-y-4">
+      <div class="p-4 rounded-xl bg-white dark:bg-gray-800 shadow">
+        <p class="font-bold">Apple announces new AI chip</p>
+        <span class="text-green-600 text-sm font-semibold">[POSITIVE]</span>
+      </div>
+      <div class="p-4 rounded-xl bg-white dark:bg-gray-800 shadow">
+        <p class="font-bold">Market reacts to inflation news</p>
+        <span class="text-red-600 text-sm font-semibold">[NEGATIVE]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script>
+    // Toggle dark mode
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    // Scroll to section
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Handle file upload
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', e => {
+      e.preventDefault(); dropzone.classList.add('bg-green-100');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('bg-green-100'));
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      fileInput.files = e.dataTransfer.files;
+      document.getElementById('fileStatus').classList.remove('hidden');
+    });
+    fileInput.addEventListener('change', () => {
+      document.getElementById('fileStatus').classList.remove('hidden');
+    });
+
+    // Dummy Chart
+    const ctx = document.getElementById('stockChart');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        datasets: [
+          { label: 'Actual', data: [171, 172, 173, 174, 175], borderColor: 'blue', fill: false },
+          { label: 'Forecast', data: [172, 173, 174, 176, 178], borderColor: 'green', borderDash: [5, 5], fill: false }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'top' } }
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
